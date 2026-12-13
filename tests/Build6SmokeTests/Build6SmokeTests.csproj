@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../PKHeX.Core/PKHeX.Core.csproj" />
+    <Compile Include="../../PKHeX.Mobile.Reborn/PokemonPreviewSession.cs" Link="PokemonPreviewSession.cs" />
+    <Compile Include="../../PKHeX.Mobile.Reborn/PokemonFactory.cs" Link="PokemonFactory.cs" />
+    <Compile Include="../../PKHeX.Mobile.Reborn/PokemonText.cs" Link="PokemonText.cs" />
+    <Compile Include="../../PKHeX.Mobile.Reborn/SaveExportService.cs" Link="SaveExportService.cs" />
+    <Compile Include="../../PKHeX.Mobile.Reborn/PokemonHealthScanner.cs" Link="PokemonHealthScanner.cs" />
+    <Compile Include="../../PKHeX.Mobile.Reborn/SaveExportNaming.cs" Link="SaveExportNaming.cs" />
+    <Compile Include="../../PKHeX.Mobile.Reborn/SpearowVanillaSession.cs" Link="SpearowVanillaSession.cs" />
+    <Compile Include="../../PKHeX.Mobile.Reborn/SpearowRetailLayoutPolicy.cs" Link="SpearowRetailLayoutPolicy.cs" />
+    <Compile Include="../../PKHeX.Mobile.Reborn/PokemonSpeciesPickerPolicy.cs" Link="PokemonSpeciesPickerPolicy.cs" />
+    <Compile Include="../../PKHeX.Mobile.Reborn/PidgeottoEmulatorZip.cs" Link="PidgeottoEmulatorZip.cs" />
+    <Compile Include="../../PKHeX.Mobile.Reborn/PokemonSendTo.cs" Link="PokemonSendTo.cs" />
+    <Compile Include="../../PKHeX.Mobile.Reborn/PokemonTouchMotion.cs" Link="PokemonTouchMotion.cs" />
+    <Compile Include="../../PKHeX.Mobile.Reborn/PokemonHingeHoldPolicy.cs" Link="PokemonHingeHoldPolicy.cs" />
+    <Compile Include="../../PKHeX.Mobile.Reborn/HiddenPowerIVEditor.cs" Link="HiddenPowerIVEditor.cs" />
+    <EmbeddedResource Include="../../PKHeX.Mobile.Reborn/Resources/Raw/luminescent_2_2f_moves.tsv" LogicalName="PokeLab.Luminescent22FMoves" />
+  </ItemGroup>
+</Project>

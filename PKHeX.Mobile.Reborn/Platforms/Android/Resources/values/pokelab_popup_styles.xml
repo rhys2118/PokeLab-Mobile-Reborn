@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Applied only to the long-press Pokémon action menu, not app-wide.
+         The glass-like surface remains legible if Android disables live blur. -->
+    <style name="PokelabGlassPopupTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:popupMenuStyle">@style/PokelabGlassPopupWidget</item>
+        <item name="android:textColorPrimary">#F6F7FF</item>
+        <item name="android:colorAccent">#FFE5A8</item>
+    </style>
+    <style name="PokelabGlassPopupWidget" parent="@android:style/Widget.Material.PopupMenu">
+        <item name="android:popupBackground">@drawable/pokelab_glass_popup</item>
+    </style>
+</resources>

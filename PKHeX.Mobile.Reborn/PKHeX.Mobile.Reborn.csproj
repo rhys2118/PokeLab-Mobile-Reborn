@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0-android</TargetFramework><OutputType>Exe</OutputType><UseMaui>true</UseMaui><SingleProject>true</SingleProject><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><ApplicationTitle>PokeLab Spearow #021 Test</ApplicationTitle><ApplicationId>org.pkhex.mobile.reborn.spearowtest</ApplicationId><ApplicationDisplayVersion>21.0.0</ApplicationDisplayVersion><ApplicationVersion>41</ApplicationVersion><SupportedOSPlatformVersion>26</SupportedOSPlatformVersion></PropertyGroup>
+  <!-- Stable release installs beside the existing Weedle and Pidgeot TEST apps.
+       Use only with the durable signing key managed through repository secrets.
+       Test branch builds keep their current independent application ID. -->
+  <PropertyGroup Condition="'$(PokeLabStableRelease)' == 'true'">
+    <ApplicationTitle>PokeLab Mobile Reborn</ApplicationTitle>
+    <ApplicationId>org.pkhex.mobile.reborn.stable</ApplicationId>
+    <ApplicationDisplayVersion>20.0.0</ApplicationDisplayVersion>
+    <ApplicationVersion>40</ApplicationVersion>
+  </PropertyGroup>
+
+  <!-- One APK supports Luminescent and original Brilliant Diamond. Keep
+       Raticate's working stable installation untouched during Fearow rollout. -->
+  <PropertyGroup Condition="'$(PokeLabFearowRelease)' == 'true'">
+    <ApplicationTitle>PokeLab Mobile Reborn</ApplicationTitle>
+    <ApplicationId>org.pkhex.mobile.reborn.fearow</ApplicationId>
+    <ApplicationDisplayVersion>22.1.3</ApplicationDisplayVersion>
+    <ApplicationVersion>54</ApplicationVersion>
+  </PropertyGroup>
+  <!-- Experimental Fearow QA installs BESIDE stable Raticate, original Spearow
+       and any production-signed Fearow candidate. Only the dedicated debug
+       workflow passes PokeLabFearowTest=true; never use this identity to ship. -->
+  <PropertyGroup Condition="'$(PokeLabFearowTest)' == 'true'">
+    <!-- QA9's independent package also avoids an Android signature conflict
+         when GitHub's temporary debug signing certificate changes per runner. -->
+    <ApplicationTitle>PokeLab Fearow #022 QA9</ApplicationTitle>
+    <ApplicationId>org.pkhex.mobile.reborn.fearowqa9</ApplicationId>
+    <ApplicationDisplayVersion>22.0.9</ApplicationDisplayVersion>
+    <ApplicationVersion>51</ApplicationVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PKHeX.Core/PKHeX.Core.csproj" /><PackageReference Include="Microsoft.Maui.Controls.Foldable" Version="10.0.120" /><MauiImage Include="Resources/LumiSprites/*.png" />
+    <MauiImage Include="Resources/Images/*.png" />
+    <MauiSplashScreen Include="Resources/Splash/pokelab_splash.png" Color="#101B2B" BaseSize="192,192" />
+    <EmbeddedResource Include="Resources/Raw/luminescent_2_2f_moves.tsv" LogicalName="PokeLab.Luminescent22FMoves" />
+  </ItemGroup></Project>
