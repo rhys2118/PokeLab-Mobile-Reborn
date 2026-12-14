@@ -144,6 +144,18 @@ public static class PokemonSprite
     // Network access is required for these fallback portraits.
     private static readonly Dictionary<(ushort Species, byte Form), (string Normal, string Shiny)> TeamLumiArt = new()
     {
+        // Regional portraits verified in the pinned Team Lumi 2.2F asset tree.
+        [(58, 1)] = ("pm0058_01_00_00_L.webp", "pm0058_01_01_L.webp"),
+        [(59, 1)] = ("pm0059_01_00_00_L.webp", "pm0059_01_01_L.webp"),
+        [(100, 1)] = ("pm0100_01_00_00_L.webp", "pm0100_01_21_L.webp"),
+        [(101, 1)] = ("pm0101_01_00_00_L.webp", "pm0101_01_21_L.webp"),
+        [(157, 1)] = ("pm0157_01_00_00_L.webp", "pm0157_01_01_L.webp"),
+        [(199, 1)] = ("pm0199_01_00_00_L.webp", "pm0199_01_01_L.webp"),
+        [(211, 1)] = ("pm0211_01_00_00_L.webp", "pm0211_01_01_L.webp"),
+        [(215, 1)] = ("pm0215_01_00_00_L.webp", "pm0215_01_01_L.webp"),
+        [(222, 1)] = ("pm0222_01_00_00_L.webp", "pm0222_01_01_L.webp"),
+        [(263, 1)] = ("pm0263_01_00_00_L.webp", "pm0263_01_01_L.webp"),
+        [(264, 1)] = ("pm0264_01_00_00_L.webp", "pm0264_01_01_L.webp"),
         [(3, 3)] = ("pm0003_03_00_00_L.webp", "pm0003_03_01_L.webp"),
         [(6, 4)] = ("pm0006_04_00_00_L.webp", "pm0006_04_01_L.webp"),
         [(9, 3)] = ("pm0009_03_00_00_L.webp", "pm0009_03_01_L.webp"),
@@ -191,7 +203,10 @@ public static class PokemonSprite
         {
             string folder = shiny ? "shinypkm" : "pkm";
             string filename = shiny ? asset.Shiny : asset.Normal;
-            string url = $"https://raw.githubusercontent.com/TeamLumi/luminescent-team/main/static/img/{folder}/{filename}";
+            // New regional assets are pinned to the same revision as the 2.2F move data.
+            string revision = form == 1 && species is (58 or 59 or 100 or 101 or 157 or 199 or 211 or 215 or 222 or 263 or 264)
+                ? "0f60f128e28c8c365bdec025cbe18d8d39d9ba06" : "main";
+            string url = $"https://raw.githubusercontent.com/TeamLumi/luminescent-team/{revision}/static/img/{folder}/{filename}";
             return new SpriteArt(ImageSource.FromUri(new Uri(url)),
                 $"{name} • Team Lumi artwork" + (shiny ? " ✨" : ""));
         }

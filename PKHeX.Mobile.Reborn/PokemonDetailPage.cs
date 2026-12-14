@@ -520,6 +520,10 @@ public sealed class PokemonDetailPage : ContentPage
             container.Children.Add(controls);
             moves.Children.Add(PokemonTheme.Panel(container, PokemonTheme.Inset, PokemonTheme.BorderColor, 9));
         }
+        var defaultMovesButton = PokemonTheme.SecondaryButton("Use default moves for selected form");
+        defaultMovesButton.Clicked += async (_, _) => await ApplyFormDefaultMovesAsync();
+        moves.Children.Add(defaultMovesButton);
+        moves.Children.Add(PokemonTheme.Hint("Changing a form preserves existing moves. Use this button to review and replace them with level-appropriate 2.2F suggestions."));
         moves.Children.Add(moveSummary);
         var tidyMoves = PokemonTheme.SecondaryButton("↧ Compact moves into slots 1–4");
         tidyMoves.Clicked += async (_, _) => await CompactMoves();
@@ -1904,6 +1908,47 @@ public sealed class PokemonDetailPage : ContentPage
             heldItemId = chosen;
             UpdateHeldItemButton();
         }));
+    }
+
+    // Never rewrite moves or relearn data merely because a form was selected.
+    // Defaults are an explicit, confirmed RAM-only edit, using the live form and level.
+    private async Task ApplyFormDefaultMovesAsync()
+    {
+        var pk = session.GetCurrent(location);
+        if (formPicker.SelectedIndex < 0 || formPicker.SelectedIndex >= visibleFormIds.Count ||
+            !int.TryParse(levelEntry.Text, out int level) || level is < 1 or > 100)
+        {
+            await DisplayAlert("Review form and level", "Choose a form and a level from 1 to 100 first.", "OK");
+            return;
+        }
+        byte form = visibleFormIds[formPicker.SelectedIndex];
+        if (!LumiCompatibility.IsReviewedForm(pk.Species, form))
+        {
+            await DisplayAlert("Unverified form", "No defaults will be applied to an unverified form.", "OK");
+            return;
+        }
+        var reference = MoveSuggestions.Get(pk.Species, form, level, session.Save.MaxMoveID);
+        if (!reference.IsOfficialLumiData || reference.DefaultMoves.Length == 0)
+        {
+            await DisplayAlert("No verified 2.2F defaults", "No level-appropriate defaults were found in the bundled 2.2F data for this form. Choose moves manually; other-game fallback data will not be applied.", "OK");
+            return;
+        }
+        var defaults = reference.DefaultMoves;
+        string name = form == 0 ? PokemonText.Species(pk.Species) : LumiCompatibility.FormLabel(pk.Species, form);
+        string proposed = string.Join("\n", defaults.Select(PokemonText.Move));
+        if (!await DisplayAlert("Use 2.2F default moves?",
+            $"{name} • Lv. {level}\n\n{proposed}\n\nReplace the four battle move slots and reset PP Ups? Relearn moves and encounter data are not changed. These are suggestions, not proof of encounter legality.",
+            "Use defaults", "Cancel"))
+            return;
+        for (int i = 0; i < moveIds.Length; i++)
+        {
+            ushort move = i < defaults.Length ? defaults[i] : (ushort)0;
+            moveIds[i] = move;
+            movePPUps[i] = 0;
+            movePPs[i] = move == 0 ? 0 : pk.GetMovePP(move, 0);
+            RefreshMoveEditors(i);
+        }
+        RefreshMoveSummary();
     }
 
     private async Task ChooseMove(int index)

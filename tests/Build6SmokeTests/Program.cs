@@ -390,6 +390,91 @@ Console.WriteLine("Luminescent custom item test PASSED: custom ID/name, checksum
 }
 
 
+// Regional form regression: verified against pinned Team Lumi 2.2F data.
+// These are data-availability checks, not encounter legality claims.
+{
+    (ushort Species, string Label, byte Type1, byte Type2, int Index)[] regional =
+    [
+        (58, "Hisuian Growlithe", 9, 5, 1055),
+        (59, "Hisuian Arcanine", 9, 5, 1056),
+        (100, "Hisuian Voltorb", 12, 11, 1076),
+        (101, "Hisuian Electrode", 12, 11, 1077),
+        (157, "Hisuian Typhlosion", 9, 7, 1102),
+        (199, "Galarian Slowking", 3, 13, 1106),
+        (211, "Hisuian Qwilfish", 16, 3, 1135),
+        (215, "Hisuian Sneasel", 1, 3, 1138),
+        (222, "Galarian Corsola", 7, 7, 1139),
+        (263, "Galarian Zigzagoon", 0, 16, 1145),
+        (264, "Galarian Linoone", 0, 16, 1146),
+    ];
+    var regionalSave = new SAV8BSLuminescent();
+    var beforeRegional = (byte[])regionalSave.Data.Clone();
+    var regionalSession = new PokemonPreviewSession(regionalSave);
+    for (int i = 0; i < regional.Length; i++)
+    {
+        var (species, label, type1, type2, index) = regional[i];
+        var info = PersonalTable.BDSPLUMI.GetFormEntry(species, 1);
+        Check(PersonalTable.BDSPLUMI.IsPresentInGame(species, 1) &&
+              info.IsPresentInGame && info.Species == species &&
+              PersonalTable.BDSPLUMI.GetFormIndex(species, 1) == index &&
+              info.Type1 == type1 && info.Type2 == type2,
+            $"Lumi regional personal data mismatch: {label}");
+        Check(LumiCompatibility.IsReviewedForm(species, 1) &&
+              LumiCompatibility.FormWarning(species, 1) is null &&
+              LumiCompatibility.LegacyWarning(species, 1) is null &&
+              LumiCompatibility.GetFormChoices(species, 0, 2)
+                  .Any(c => c.Value == 1 && c.Label == label),
+            $"Lumi regional form unavailable: {label}");
+        Check(!PersonalTable.BDSP.IsPresentInGame(species, 1),
+            $"Lumi regional form leaked into retail BDSP: {label}");
+
+        var pk = PokemonFactory.CreateBoxPokemon(regionalSave, species, 30);
+        pk.Form = 1;
+        pk.Gender = (byte)LumiCompatibility.AllowedGenders(species, 1)[0];
+        pk.RefreshAbility(0);
+        var reference = MoveSuggestions.Get(species, 1, 30, regionalSave.MaxMoveID);
+        if (reference.DefaultMoves.Length > 0)
+            for (int m = 0; m < 4; m++)
+                pk.SetMove(m, m < reference.DefaultMoves.Length ? reference.DefaultMoves[m] : (ushort)0);
+        if (pk.GetMove(0) == 0) pk.SetMove(0, 33); // Synthetic record only.
+        pk.HealPP();
+        pk.RefreshChecksum();
+        regionalSession.StoreDraft(new PokemonSlot(false, 0, i), pk);
+    }
+    var regionalExport = SaveExportService.BuildValidatedCopy(regionalSession);
+    var regionalReload = SaveUtil.GetVariantSAV(regionalExport.Bytes) as SAV8BSLuminescent;
+    Check(regionalReload is not null && regionalReload.ChecksumsValid &&
+          regionalSave.Data.AsSpan().SequenceEqual(beforeRegional),
+        "Regional form export must preserve source bytes and checksum");
+    for (int i = 0; i < regional.Length; i++)
+    {
+        var pk = regionalReload!.GetBoxSlotAtIndex(0, i);
+        Check(pk.Species == regional[i].Species && pk.Form == 1 && pk.ChecksumValid,
+            $"Regional form round-trip failed: {regional[i].Label}");
+    }
+    // Entries marked invalid in the pinned 2.2F data must not become selectable.
+    foreach (ushort species in new ushort[] { 503, 549, 554, 555, 562, 570, 571, 618, 628, 705, 706, 713, 724 })
+        Check(!LumiCompatibility.IsReviewedForm(species, 1) &&
+              !LumiCompatibility.GetFormChoices(species, 0, 2).Any(c => c.Value == 1),
+            $"Disabled regional form unexpectedly enabled: {species}");
+    // Exact level-up rows checked against the pinned WazaOboeTable record 1102.
+    var typhlosion5 = MoveSuggestions.Get(157, 1, 5, regionalSave.MaxMoveID);
+    Check(typhlosion5.IsOfficialLumiData &&
+          typhlosion5.DefaultMoves.SequenceEqual(new ushort[] { 33, 7, 9, 98 }),
+        "Hisuian Typhlosion level 5 defaults must use its own 2.2F form learnset");
+    var typhlosion6 = MoveSuggestions.Get(157, 1, 6, regionalSave.MaxMoveID);
+    Check(typhlosion6.DefaultMoves.SequenceEqual(new ushort[] { 7, 9, 98, 52 }),
+        "Hisuian Typhlosion level 6 defaults must include Ember in learnset order");
+    var typhlosion30 = MoveSuggestions.Get(157, 1, 30, regionalSave.MaxMoveID);
+    Check(typhlosion30.DefaultMoves.SequenceEqual(new ushort[] { 172, 179, 466, 436 }),
+        "Hisuian Typhlosion level 30 defaults must retain form-specific move order");
+    foreach (var (species, label, _, _, _) in regional)
+        Check(MoveSuggestions.Get(species, 1, 30, regionalSave.MaxMoveID).IsOfficialLumiData,
+            $"Missing exact 2.2F move reference for {label}");
+    Console.WriteLine("Lumi regional move data and Hisuian Typhlosion defaults PASSED");
+    Console.WriteLine("Luminescent 2.2F regional form availability and save round-trip PASSED");
+}
+
 // Beedrill regression: exercise the SAME custom Pokémon factory and shiny
 // transformation used for cross-generation Mystery Gift adaptations.
 // This is a synthetic test, not a real Wonder Card parser or game runtime test.

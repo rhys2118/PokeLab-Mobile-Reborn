@@ -14,8 +14,8 @@
   <PropertyGroup Condition="'$(PokeLabFearowRelease)' == 'true'">
     <ApplicationTitle>PokeLab Mobile Reborn</ApplicationTitle>
     <ApplicationId>org.pkhex.mobile.reborn.fearow</ApplicationId>
-    <ApplicationDisplayVersion>22.1.3</ApplicationDisplayVersion>
-    <ApplicationVersion>54</ApplicationVersion>
+    <ApplicationDisplayVersion>22.1.4</ApplicationDisplayVersion>
+    <ApplicationVersion>55</ApplicationVersion>
   </PropertyGroup>
   <!-- Experimental Fearow QA installs BESIDE stable Raticate, original Spearow
        and any production-signed Fearow candidate. Only the dedicated debug

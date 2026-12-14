@@ -63,7 +63,8 @@ public sealed class MovePickerPage : ContentPage
                 }
             }),
             PokemonTheme.Hint(infoText),
-            PokemonTheme.Hint("Reference moves are sorted to the top. Search by move name or ID to see other options."),
+            PokemonTheme.Hint(isRetail ? "Search by move name or ID." :
+                "Level-up means available at this level. Reference includes later-level, TM, egg and tutor moves; green does not mean a default move or legal encounter. Search by name or ID."),
             search,
             resultCount,
             new ScrollView { Content = results },

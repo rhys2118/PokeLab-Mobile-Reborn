@@ -343,6 +343,20 @@ public static class LumiCompatibility
         [(150, 3)] = "Mk II Armored Mewtwo",
         [(150, 4)] = "Mk I Armored Mewtwo",
         [(172, 1)] = "Spiky-Eared Pichu",
+        // Regional forms: Team Lumi 2.2F PersonalTable valid_flag=1, verified
+        // against the bundled BDSPLUMI form index, species, presence bit and types.
+        // Source revision 0f60f128e28c8c365bdec025cbe18d8d39d9ba06 (gamedata2.0).
+        [(58, 1)] = "Hisuian Growlithe",
+        [(59, 1)] = "Hisuian Arcanine",
+        [(100, 1)] = "Hisuian Voltorb",
+        [(101, 1)] = "Hisuian Electrode",
+        [(157, 1)] = "Hisuian Typhlosion",
+        [(199, 1)] = "Galarian Slowking",
+        [(211, 1)] = "Hisuian Qwilfish",
+        [(215, 1)] = "Hisuian Sneasel",
+        [(222, 1)] = "Galarian Corsola",
+        [(263, 1)] = "Galarian Zigzagoon",
+        [(264, 1)] = "Galarian Linoone",
         // Additional alternate forms listed by Team Lumi's 2.2F Pokédex.
         // Form indexes are the actual in-save indexes, not UI picker indexes.
         [(386, 1)] = "Deoxys Attack Forme",
