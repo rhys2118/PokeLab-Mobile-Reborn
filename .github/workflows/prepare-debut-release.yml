@@ -1,0 +1,29 @@
+name: Prepare Fearow 22.1.10 release draft
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/prepare-debut-release.yml'
+      - 'RELEASE_NOTES.md'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create draft only (no publication or binary upload)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v22.1.10
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; leaving it unchanged."
+          else
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --draft --title "PokéLab Mobile Reborn — Fearow 22.1.10" \
+              --notes-file RELEASE_NOTES.md
+          fi

@@ -2,6 +2,12 @@
 
 An independent Android save editor for Pokémon Brilliant Diamond and Luminescent Platinum, with an interface that adapts to the Samsung Galaxy Z Fold6. PokéLab builds on PKHeX and PKLumiHex. It is not affiliated with either upstream project or Team Luminescent.
 
+## Public debut
+
+**Fearow 22.1.10** is the signed, device-tested candidate with the approved animated quick tutorial and cleaner navigation. Its public release is being prepared; the APK is not publicly downloadable until the reviewed release assets have been attached and published. See [release notes](RELEASE_NOTES.md) and the [Releases page](https://github.com/rhys2118/PokeLab-Mobile-Reborn/releases). The signed APK's matching history-free source will be attached to that release.
+
+## Existing source review snapshot
+
 This is the **source-only snapshot** of PokéLab's Fearow 22.1.4 (Android build 55) stable release: app code, tests and modified PKHeX.Core source files. The files in `SOURCE-MANIFEST.tsv` are unmodified, with their original paths and Git blob IDs. Fearow 22.1.3 was physically tested with original Brilliant Diamond 1.3.0 and Luminescent Platinum 2.2F saves. The 22.1.4 regional fixes passed separate physical testing and the combined signed candidate passed both game-format automated regression suites and Android compilation. On 14 December 2026 the maintainer confirmed all six final physical checks on the combined signed APK, including upgrade installation, both save profiles, regional forms, Fold6 interactions, and export/reopening in Eden Duo. The exact tested APK was promoted to stable in the private development repository. Public binary distribution remains pending complete corresponding-source preparation and third-party resource licensing review. This public snapshot is not the complete build tree, a matching source distribution for a signed APK, or a downloadable Android release.
 
 ## What's new in Fearow 22.1.4
